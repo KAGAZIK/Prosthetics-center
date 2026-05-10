@@ -1,0 +1,26 @@
+﻿@page
+@model StaffModel
+@{
+    ViewData["Title"] = "Наши специалисты";
+}
+
+<div class="container mt-4">
+    <h1 class="text-info">Сотрудники центра</h1>
+    <div class="row">
+        @foreach (var person in Model.Staff)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">@person.Фио</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">@person.Должность</h6>
+                        <p class="card-text">
+                            <strong>Код сотрудника:</strong> @person.КодСотрудника<br />
+                            <strong>Телефон:</strong> @person.Телефон
+                        </p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

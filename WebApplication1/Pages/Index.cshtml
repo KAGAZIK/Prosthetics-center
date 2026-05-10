@@ -1,0 +1,92 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Рабочий стол врача";
+}
+
+<div class="container-fluid mt-4">
+    <h2 class="fw-bold mb-4"><i class="bi bi-cpu text-primary"></i> Панель управления врачами</h2>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm bg-primary text-white p-3">
+                <h6>Всего пациентов</h6>
+                <h2 class="fw-bold">@Model.TotalPatients</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm bg-warning text-dark p-3">
+                <h6>В разработке</h6>
+                <h2 class="fw-bold">@Model.InWorkCount</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm bg-danger text-white p-3">
+                <h6>Истекла гарантия</h6>
+                <h2 class="fw-bold">@Model.ExpiringWarrantyCount</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm bg-success text-white p-3">
+                <h6>Общая выручка</h6>
+                <h2 class="fw-bold">@Model.TotalRevenue.ToString("N0") ₽</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white fw-bold">Последние записи в системе</div>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Пациент</th>
+                                <th>Протез</th>
+                                <th>Статус из базы</th>
+                                <th>Индикатор</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.RecentInstallations)
+                            {
+                                <tr>
+                                    <td>@item.КодПациентаNavigation?.Фио</td>
+                                    <td>@item.КодПротезаNavigation?.Модель</td>
+                                    <td class="fw-bold text-uppercase" style="font-size: 0.8rem;">
+                                        @*  *@
+                                        @(string.IsNullOrWhiteSpace(item.Статус) ? "НЕТ ДАННЫХ" : item.Статус)
+                                    </td>
+                                    <td>
+                                        @{
+                                          
+                                            var s = item.Статус?.ToLower() ?? "";
+                                            var color = "bg-info";
+                                            if (s.Contains("выполн") || s.Contains("готов")) color = "bg-success";
+                                            else if (s.Contains("очеред")) color = "bg-secondary";
+                                            else if (s.Contains("разработ")) color = "bg-warning text-dark";
+                                        }
+                                        <span class="badge rounded-pill @color px-3">
+                                            @item.Статус
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm p-4">
+                <h5 class="fw-bold mb-3">Действия</h5>
+                <div class="d-grid gap-2">
+                    <a asp-page="/CreatePatient" class="btn btn-primary">Добавить пациента</a>
+                    <a asp-page="/Patients" class="btn btn-outline-dark">Все записи</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

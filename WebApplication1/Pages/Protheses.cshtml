@@ -1,0 +1,30 @@
+﻿@page
+@model ProthesesModel
+@{
+    ViewData["Title"] = "Каталог протезов";
+}
+
+<div class="container mt-4">
+    <h1 class="text-primary"><i class="bi bi-cpu"></i> Доступные протезы</h1>
+    <table class="table table-hover mt-3">
+        <thead class="table-light">
+            <tr>
+                <th>Модель</th>
+                <th>Тип</th>
+                <th>Стоимость</th>
+                <th>Срок службы (лет)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Protheses)
+            {
+                <tr>
+                    <td><strong>@item.Модель</strong></td>
+                    <td>@item.ТипКонечности</td>
+                    <td class="text-success fw-bold">@item.Стоимость?.ToString("N2") ₽</td>
+                    <td>@item.СрокСлужбы</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
